@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AboutME\ɹǝpxu</title>
+  <link rel="icon" type="image/png" href="https://media.discordapp.net/attachments/1126170758423515177/1515981839699808347/368-3685838_overwatch-genji-pixel-spray-hd-png-download-removebg-preview.png?ex=6a30fb9c&is=6a2faa1c&hm=6c8a113e037213465386ca15842c1418a5c76645e595a5dd2e11f855254fad59&=&format=webp&quality=lossless">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #161616 0%, #050607 60%, #060709 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem 3rem;
+      animation: name-glow 3s ease-in-out infinite;
+    }
+
+    .name {
+      font-size: 34px;
+      font-weight: 700;
+      color: #9550da;
+      margin-bottom: 0.25rem;
+      position: relative;
+      animation: name-glow 3s ease-in-out infinite;
+      transform: translateX(-0.15cm);
+    }
+
+    .name::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      width: 40%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateX(-50%);
+      border-radius: 999px;
+      opacity: 0.75;
+    }
+
+    @keyframes name-glow {
+      0%, 100% {
+        text-shadow: 0 0 10px rgba(107, 219, 223, 0.6), 0 0 18px rgba(165, 140, 255, 0.4);
+      }
+      50% {
+        text-shadow: 0 0 18px rgba(107, 219, 223, 0.95), 0 0 25px rgba(165, 140, 255, 0.65);
+      }
+    }
+
+    .bio {
+      font-size: 14px;
+      color: #a7a7a7;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      margin-bottom: 1rem;
+      box-shadow: 0 0 18px rgba(185, 140, 255, 0.3), 0 0 45px rgba(165, 110, 255, 0.18), 0 0 95px rgba(140, 90, 255, 0.12);
+      animation: avatar-glow 3s ease-in-out infinite;
+      transform: translateX(-0.15cm);
+    }
+
+    .spotify-card {
+      width: 100%;
+      max-width: 620px;
+      border-radius: 28px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow: hidden;
+      backdrop-filter: none;
+      margin-bottom: 1.75rem;
+      animation: spotify-card-glow 3s ease-in-out infinite;
+      padding: 0;
+      height: auto;
+    }
+
+    @keyframes spotify-card-glow {
+      0%, 100% {
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35), 0 0 25px rgba(255, 255, 255, 0.3);
+      }
+      50% {
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35), 0 0 35px rgba(255, 255, 255, 0.6);
+      }
+    }
+
+    @keyframes avatar-glow {
+      0%, 100% {
+        box-shadow: 0 0 22px rgba(190, 150, 255, 0.28), 0 0 45px rgba(165, 120, 255, 0.18), 0 0 80px rgba(150, 100, 255, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 32px rgba(190, 150, 255, 0.38), 0 0 65x rgba(165, 120, 255, 0.24), 0 0 110px rgba(150, 100, 255, 0.14);
+      }
+    }
+
+    .spotify-embed {
+      width: 100%;
+      min-height: 460px;
+      border: none;
+      background: transparent;
+      filter: brightness(1.1) contrast(1.05);
+      display: block;
+    }
+
+    .resume-local-btn {
+      display: none;
+      margin: 1rem auto 0;
+      padding: 0.85rem 1.3rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(44, 188, 166, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+      opacity: 0.9;
+      width: min(100%, 260px);
+      text-align: center;
+    }
+
+    .resume-local-btn.show {
+      display: block;
+    }
+
+    .resume-local-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(44, 188, 166, 0.28);
+    }
+
+    .spotify-games-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: flex-start;
+      gap: 2rem;
+      margin-bottom: 1.75rem;
+      align-items: center;
+      padding: 0 0.5rem;
+    }
+
+    .story-games {
+      width: 420px;
+      min-width: 360px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-left: -6cm;
+      transform: translateY(1.55cm);
+    }
+
+    .story-games-title {
+      grid-column: 1 / -1;
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.55rem 1rem;
+      font-size: 13px;
+      font-weight: 800;
+      color: #f7f7ff;
+      background: linear-gradient(135deg, rgba(30, 215, 96, 0.2), rgba(8, 12, 10, 0.95));
+      border: 1px solid rgba(30, 215, 96, 0.45);
+      border-radius: 999px;
+      text-align: center;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0 auto 0.55rem;
+      text-shadow: 0 0 8px rgba(30, 215, 96, 0.35), 0 0 18px rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 24px rgba(30, 215, 96, 0.25), inset 0 0 12px rgba(0, 255, 150, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      animation: title-badge-glow 3.5s ease-in-out infinite;
+      cursor: pointer;
+      top: -0.5cm;
+    }
+
+    .story-games-title::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(30, 215, 96, 0.22), transparent 55%);
+      opacity: 0.55;
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .story-games-title:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 32px rgba(30, 215, 96, 0.35), inset 0 0 14px rgba(255, 255, 255, 0.12);
+    }
+
+    .story-games-title.active {
+      background: linear-gradient(135deg, rgba(30, 215, 96, 0.95), rgba(12, 20, 15, 0.98));
+      box-shadow: 0 0 32px rgba(30, 215, 96, 0.45), inset 0 0 16px rgba(0, 255, 150, 0.12);
+    }
+
+    .story-card {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(30, 215, 96, 0.06) 0%, rgba(5, 8, 6, 0.14) 100%);
+      border: 1px solid rgba(30, 215, 96, 0.22);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.55rem;
+      min-height: 52px;
+      cursor: default;
+      color: #f7f7ff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 14px rgba(30, 215, 96, 0.18);
+      box-shadow: 0 0 18px rgba(255, 170, 80, 0.18);
+    }
+
+    .story-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      min-width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 190, 120, 0.18);
+      color: #fff;
+      font-size: 1rem;
+      box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.12);
+    }
+
+    .story-image {
+      width: 40px;
+      min-width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: transparent;
+      box-shadow: 0 0 6px rgba(0,0,0,0.4);
+      mix-blend-mode: multiply;
+      -webkit-mask-image: none;
+    }
+
+    .story-name {
+      font-size: 12px;
+      line-height: 1.3;
+      text-align: left;
+      color: #fff;
+      letter-spacing: 0.01em;
+      font-weight: 600;
+    }
+
+    .story-games.hidden-games .story-card,
+    .story-games.hidden-games .elden-ring-card {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    }
+
+    @media (max-width: 900px) {
+      .story-games {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .story-games {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .story-games.hidden-games.show-games .story-card,
+    .story-games.hidden-games.show-games .elden-ring-card {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0.2cm);
+    }
+
+    .spotify-block {
+      position: relative;
+      left: 10px;
+      transform: translate(3cm, -0.4cm);
+    }
+
+    .spotify-games-wrapper .spotify-card {
+      flex: none;
+      width: 400px;
+      margin-bottom: 0;
+    }
+
+    .online-games {
+      width: 330px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      transform: translate(9cm, -4.55cm);
+    }
+
+    .online-games-title {
+      grid-column: 1 / -1;
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.55rem 1rem;
+      font-size: 13px;
+      font-weight: 800;
+      color: #f7f7ff;
+      background: linear-gradient(135deg, rgba(80, 100, 255, 0.2), rgba(47, 58, 129, 0.95));
+      border: 1px solid rgba(190, 155, 255, 0.45);
+      border-radius: 999px;
+      text-align: center;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0 auto 0.55rem;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.35), 0 0 18px rgba(165, 140, 255, 0.2);
+      box-shadow: 0 0 24px rgba(165, 140, 255, 0.25), inset 0 0 12px rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      animation: title-badge-glow 3.5s ease-in-out infinite;
+      top: 1cm;
+    }
+
+    .online-games-title::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(165, 140, 255, 0.22), transparent 55%);
+      opacity: 0.55;
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .game-card {
+      width: 100%;
+      padding: 0.45rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(100, 150, 255, 0.08) 0%, rgba(0, 200, 255, 0.05) 100%);
+      border: 1px solid rgba(100, 150, 255, 0.22);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      animation: game-card-glow 3s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+
+    .game-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .game-card .game-icon {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      filter: brightness(1.1) drop-shadow(0 0 5px rgba(100, 150, 255, 0.45));
+      transition: filter 0.25s ease, transform 0.25s ease;
+    }
+
+    .game-card:hover .game-icon {
+      transform: scale(1.05);
+    }
+
+    .game-name {
+      font-size: 8.5px;
+      color: #ffffff;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-align: center;
+      line-height: 1.2;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .game-card:hover .game-name {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .online-games.hidden-games .game-card {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    }
+
+    .online-games.hidden-games.show-games .game-card {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(1cm);
+    }
+
+    .online-games-title {
+      cursor: pointer;
+    }
+
+    .online-games-title:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 32px rgba(165, 140, 255, 0.35), inset 0 0 14px rgba(255, 255, 255, 0.12);
+    }
+
+    .online-games-title.active {
+      background: linear-gradient(135deg, rgba(88, 104, 245, 0.95), rgba(48, 60, 145, 0.98));
+      box-shadow: 0 0 32px rgba(165, 140, 255, 0.45), inset 0 0 16px rgba(255, 255, 255, 0.12);
+    }
+
+    @keyframes title-badge-glow {
+      0%, 100% {
+        box-shadow: 0 0 22px rgba(155, 115, 255, 0.18), inset 0 0 10px rgba(255, 255, 255, 0.08);
+      }
+      50% {
+        box-shadow: 0 0 32px rgba(155, 115, 255, 0.32), inset 0 0 14px rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    .game-card.overwatch {
+      animation: overwatch-glow 3s ease-in-out infinite;
+      border-color: rgba(255, 165, 0, 0.35);
+    }
+
+    .game-card.overwatch:hover {
+      box-shadow: 0 0 22px rgba(255, 165, 0, 0.45);
+    }
+
+    .game-card.overwatch .game-icon {
+      filter: brightness(1.1) drop-shadow(0 0 10px rgba(255, 165, 0, 0.7));
+    }
+
+    .game-card.dbd {
+      animation: dbd-glow 3s ease-in-out infinite;
+      border-color: rgba(170, 0, 170, 0.35);
+    }
+
+    .game-card.dbd:hover {
+      box-shadow: 0 0 22px rgba(170, 0, 170, 0.45);
+    }
+
+    .game-card.dbd .game-icon {
+      filter: brightness(1.1) drop-shadow(0 0 10px rgba(170, 0, 170, 0.7));
+    }
+
+    .game-card.valorant {
+      animation: valorant-glow 3s ease-in-out infinite;
+      border-color: rgba(255, 0, 80, 0.35);
+    }
+
+    .game-card.valorant:hover {
+      box-shadow: 0 0 22px rgba(255, 0, 80, 0.45);
+    }
+
+    .game-card.valorant .game-icon {
+      filter: brightness(1.1) drop-shadow(0 0 10px rgba(255, 0, 80, 0.7));
+    }
+
+    .game-card.rocket {
+      animation: rocket-glow 3s ease-in-out infinite;
+      border-color: rgba(0, 150, 255, 0.35);
+    }
+
+    .game-card.rocket:hover {
+      box-shadow: 0 0 22px rgba(0, 150, 255, 0.45);
+    }
+
+    .game-card.rocket .game-icon {
+      filter: brightness(1.1) drop-shadow(0 0 10px rgba(0, 150, 255, 0.7));
+    }
+
+    /* Adjusted size for specific game logos (slightly bigger) */
+    .game-card.overwatch .game-icon,
+    .game-card.dbd .game-icon,
+    .game-card.valorant .game-icon,
+    .game-card.rocket .game-icon {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      transition: transform 0.2s ease, filter 0.25s ease;
+    }
+
+    /* Text-row icons slightly bigger */
+    .text-row .link-icon {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      object-fit: contain;
+    }
+
+    .game-card.marvel {
+      animation: marvel-glow 3s ease-in-out infinite;
+      border-color: rgba(255, 0, 0, 0.35);
+    }
+
+    .game-card.marvel:hover {
+      box-shadow: 0 0 22px rgba(255, 0, 0, 0.45);
+    }
+
+    .game-card.marvel .game-icon {
+      filter: brightness(1.1) drop-shadow(0 0 10px rgba(255, 0, 0, 0.7));
+    }
+
+    .game-card.fortnite {
+      animation: fortnite-glow 3s ease-in-out infinite;
+      border-color: rgba(110, 180, 255, 0.35);
+    }
+
+    .game-card.fortnite:hover {
+      box-shadow: 0 0 22px rgba(110, 180, 255, 0.45);
+    }
+
+    .game-card.fortnite .game-icon {
+      filter: brightness(1.1) drop-shadow(0 0 10px rgba(110, 180, 255, 0.7));
+    }
+
+    @keyframes overwatch-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(255, 165, 0, 0.25); }
+      50% { box-shadow: 0 0 18px rgba(255, 165, 0, 0.4); }
+    }
+
+    @keyframes dbd-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(170, 0, 170, 0.25); }
+      50% { box-shadow: 0 0 18px rgba(170, 0, 170, 0.4); }
+    }
+
+    @keyframes valorant-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(255, 0, 80, 0.25); }
+      50% { box-shadow: 0 0 18px rgba(255, 0, 80, 0.4); }
+    }
+
+    @keyframes rocket-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(0, 150, 255, 0.25); }
+      50% { box-shadow: 0 0 18px rgba(0, 150, 255, 0.4); }
+    }
+
+    @keyframes marvel-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(255, 0, 0, 0.25); }
+      50% { box-shadow: 0 0 18px rgba(255, 0, 0, 0.4); }
+    }
+
+    @keyframes fortnite-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(110, 180, 255, 0.25); }
+      50% { box-shadow: 0 0 18px rgba(110, 180, 255, 0.4); }
+    }
+
+    @keyframes game-card-glow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(100, 150, 255, 0.3), inset 0 0 12px rgba(100, 150, 255, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(100, 150, 255, 0.6), inset 0 0 12px rgba(100, 150, 255, 0.2);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .spotify-games-wrapper {
+        flex-direction: column;
+      }
+      .online-games {
+        width: 100%;
+        max-width: 560px;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+      width: 100%;
+      max-width: 560px;
+      margin-top: 1rem;
+      align-items: center;
+    }
+
+    .logos-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .text-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+      width: 100%;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      min-width: 52px;
+      padding: 0.85rem;
+      background: transparent;
+      border: none;
+      border-radius: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f5f5f5;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, background 0.15s ease;
+      gap: 0.85rem;
+    }
+
+    .link-icon {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 0;
+      background: transparent;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .link-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+
+    .text-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: transparent;
+      border: none;
+      position: relative;
+      overflow: visible;
+    }
+
+    .game-info {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .rank-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+    }
+
+    .rank-text {
+      font-size: 11px;
+      font-weight: 400;
+      color: #b0b0b0;
+      letter-spacing: 0.01em;
+    }
+
+    .rank-logo {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .text-btn .link-icon {
+      width: 28px;
+      height: 28px;
+      filter: brightness(1.2) contrast(1.3);
+    }
+
+    .link-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .logos-row .link-btn:nth-child(1) {
+      animation: spotify-glow 3s ease-in-out infinite;
+    }
+
+    .logos-row .link-btn:nth-child(2) {
+      animation: steam-glow 3s ease-in-out infinite;
+    }
+
+    .logos-row .link-btn:nth-child(3) {
+      animation: tiktok-glow 3s ease-in-out infinite;
+    }
+
+    .logos-row .link-btn:nth-child(4) {
+      animation: instagram-glow 3s ease-in-out infinite;
+    }
+
+    .logos-row .link-btn:nth-child(5) {
+      animation: youtube-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes spotify-glow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(29, 185, 84, 0.5), inset 0 0 12px rgba(29, 185, 84, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(29, 185, 84, 0.8), inset 0 0 12px rgba(29, 185, 84, 0.2);
+      }
+    }
+
+    @keyframes steam-glow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(30, 144, 255, 0.5), inset 0 0 12px rgba(30, 144, 255, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(30, 144, 255, 0.8), inset 0 0 12px rgba(30, 144, 255, 0.2);
+      }
+    }
+
+    @keyframes tiktok-glow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(255, 0, 127, 0.5), inset 0 0 12px rgba(255, 0, 127, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(255, 0, 127, 0.8), inset 0 0 12px rgba(255, 0, 127, 0.2);
+      }
+    }
+
+    @keyframes instagram-glow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(217, 71, 151, 0.5), inset 0 0 12px rgba(217, 71, 151, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(217, 71, 151, 0.8), inset 0 0 12px rgba(217, 71, 151, 0.2);
+      }
+    }
+
+    @keyframes youtube-glow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(255, 0, 0, 0.5), inset 0 0 12px rgba(255, 0, 0, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.8), inset 0 0 12px rgba(255, 0, 0, 0.2);
+      }
+    }
+
+    @keyframes valorant-glow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(255, 0, 0, 0.5), inset 0 0 12px rgba(255, 0, 0, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.8), inset 0 0 12px rgba(255, 0, 0, 0.2);
+      }
+    }
+
+    .text-row .link-btn:nth-child(1) {
+      animation: valorant-glow 3s ease-in-out infinite;
+    }
+
+    .text-row .link-btn:nth-child(2) {
+      animation: dbd-button-glow 3s ease-in-out infinite;
+    }
+
+    .text-row .link-btn:nth-child(3) {
+      animation: overwatch-id-glow 3s ease-in-out infinite;
+    }
+
+    .text-row .link-btn:nth-child(4) {
+      animation: rocket-button-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes dbd-button-glow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(139, 0, 139, 0.5), inset 0 0 12px rgba(139, 0, 139, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(139, 0, 139, 0.8), inset 0 0 12px rgba(139, 0, 139, 0.2);
+      }
+    }
+
+    @keyframes valorant-text-glow {
+      0%, 100% {
+        text-shadow: 0 0 8px rgba(255, 0, 0, 0.6);
+      }
+      50% {
+        text-shadow: 0 0 16px rgba(255, 0, 0, 0.9);
+      }
+    }
+
+    @keyframes dbd-text-glow {
+      0%, 100% {
+        text-shadow: 0 0 8px rgba(139, 0, 139, 0.6);
+      }
+      50% {
+        text-shadow: 0 0 16px rgba(139, 0, 139, 0.9);
+      }
+    }
+
+    @keyframes ow-text-glow {
+      0%, 100% {
+        text-shadow: 0 0 8px rgba(255, 165, 0, 0.6);
+      }
+      50% {
+        text-shadow: 0 0 16px rgba(255, 165, 0, 0.9);
+      }
+    }
+
+    @keyframes rocket-button-glow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(0, 204, 255, 0.5), inset 0 0 12px rgba(0, 204, 255, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(0, 204, 255, 0.8), inset 0 0 12px rgba(0, 204, 255, 0.2);
+      }
+    }
+
+    @keyframes rocket-text-glow {
+      0%, 100% {
+        text-shadow: 0 0 8px rgba(0, 204, 255, 0.6);
+      }
+      50% {
+        text-shadow: 0 0 16px rgba(0, 204, 255, 0.9);
+      }
+    }
+
+    .text-row .link-btn:nth-child(1) .link-text {
+      animation: valorant-text-glow 3s ease-in-out infinite;
+    }
+
+    .text-row .link-btn:nth-child(2) .link-text {
+      animation: dbd-text-glow 3s ease-in-out infinite;
+    }
+
+    .text-row .link-btn:nth-child(3) .link-text {
+      animation: ow-text-glow 3s ease-in-out infinite;
+    }
+
+    .text-row .link-btn:nth-child(4) .link-text {
+      animation: rocket-text-glow 3s ease-in-out infinite;
+    }
+
+    .game-id-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(12, 18, 42, 0.93);
+      color: #f7f7ff;
+      padding: 0.85rem 1.2rem;
+      border-radius: 18px;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 0 24px rgba(100, 150, 255, 0.25);
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .game-id-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .highlight-target {
+      animation: highlight-pulse 1.8s ease forwards;
+      background: rgba(3, 169, 244, 0.22);
+      border-radius: 12px;
+      position: relative;
+      padding: 0.25rem 0.45rem;
+      display: inline-flex;
+      color: #ffffff;
+      box-shadow: 0 0 8px rgba(3, 169, 244, 0.35), 0 0 0 2px rgba(3, 169, 244, 0.25);
+      border: 1px solid rgba(3, 169, 244, 0.55);
+      text-shadow: 0 0 8px rgba(3, 169, 244, 0.35);
+    }
+
+    .highlight-target::after {
+      content: '⬇';
+      position: absolute;
+      top: -1.4rem;
+      left: 50%;
+      transform: translate(-50%, 0);
+      color: #6beffd;
+      font-size: 1.4rem;
+      opacity: 0;
+      animation: pointer-slide 1.8s ease forwards;
+      pointer-events: none;
+      z-index: 2;
+      text-shadow: 0 0 12px rgba(107, 239, 253, 0.9);
+    }
+
+    @keyframes highlight-pulse {
+      0% {
+        box-shadow: 0 0 0 2px rgba(3, 169, 244, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(3, 169, 244, 0.15);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(3, 169, 244, 0);
+      }
+    }
+
+    @keyframes pointer-slide {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateY(-4px);
+      }
+      20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(0);
+      }
+      80% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateY(-6px);
+      }
+    }
+
+    @keyframes riot-glow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(0, 153, 204, 0.5), inset 0 0 12px rgba(0, 153, 204, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(0, 153, 204, 0.8), inset 0 0 12px rgba(0, 153, 204, 0.2);
+      }
+    }
+
+    @keyframes epic-glow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(100, 150, 255, 0.5), inset 0 0 12px rgba(100, 150, 255, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(100, 150, 255, 0.8), inset 0 0 12px rgba(100, 150, 255, 0.2);
+      }
+    }
+
+    @keyframes overwatch-id-glow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(255, 165, 0, 0.5), inset 0 0 12px rgba(255, 165, 0, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(255, 165, 0, 0.8), inset 0 0 12px rgba(255, 165, 0, 0.2);
+      }
+    }
+
+    @keyframes battlenet-glow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(0, 122, 204, 0.5), inset 0 0 12px rgba(0, 122, 204, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(0, 122, 204, 0.8), inset 0 0 12px rgba(0, 122, 204, 0.2);
+      }
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .thunder {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: rgba(255, 255, 255, 1);
+      opacity: 0;
+      mix-blend-mode: screen;
+    }
+
+    .thunder.flash {
+      animation: thunder-flash 0.8s ease-out forwards;
+    }
+
+    body > *:not(.snow):not(.thunder) {
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    body.page-ready > *:not(.snow):not(.thunder) {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.9);
+      user-select: none;
+      pointer-events: none;
+      font-size: 10px;
+      animation: snow-fall linear infinite;
+    }
+
+    @keyframes snow-fall {
+      0% {
+        transform: translate3d(0, -10px, 0) translateX(0);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate3d(20px, 200vh, 0);
+        opacity: 0.15;
+      }
+    }
+
+    @keyframes thunder-flash {
+      0% {
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.35;
+      }
+      20% {
+        opacity: 0;
+      }
+      30% {
+        opacity: 0.3;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
+    .footer {
+      margin-top: 1.75rem;
+      font-size: 12px;
+        width: 120px;
+        height: 120px;
+      text-align: center;
+      line-height: 1.6;
+
+        .footer-credit {
+          position: fixed;
+          bottom: 1rem;
+          right: 1rem;
+          font-size: 12px;
+          color: #7a7a7a;
+          letter-spacing: 0.05em;
+          z-index: 10;
+          pointer-events: none;
+        }
+    }
+
+    .elden-ring-card {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(184, 134, 11, 0.08) 0%, rgba(184, 134, 11, 0.04) 100%);
+      border: 1px solid rgba(184, 134, 11, 0.28);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.55rem;
+      min-height: 52px;
+      cursor: default;
+      color: #f7f7ff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      position: relative;
+    }
+
+    .elden-ring-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(184, 134, 11, 0.25);
+    }
+
+    .elden-ring-card::before {
+      content: '★ FAVORITE';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px;
+      color: #ffd700;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: rgba(20, 20, 20, 0.85);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(184, 134, 11, 0.35);
+      white-space: nowrap;
+      text-shadow: 0 0 4px rgba(255, 215, 0, 0.6);
+    }
+
+    .elden-ring-icon {
+      width: 40px;
+      min-width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: transparent;
+      box-shadow: 0 0 6px rgba(0,0,0,0.4);
+      mix-blend-mode: multiply;
+    }
+
+    .elden-ring-name {
+      font-size: 12px;
+      line-height: 1.3;
+      text-align: left;
+      color: #ffd700;
+      letter-spacing: 0.01em;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1.2rem 0.75rem 2rem;
+      }
+
+      .name,
+      .avatar {
+        transform: translateX(0);
+      }
+
+      .name {
+        font-size: 28px;
+      }
+
+      .avatar {
+        width: 100px;
+        height: 100px;
+      }
+
+      .spotify-embed {
+        min-height: 84px;
+      }
+
+      .spotify-games-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        padding: 0;
+      }
+
+      .story-games {
+        width: 100%;
+        min-width: auto;
+        grid-template-columns: 1fr;
+        margin-left: 0;
+        transform: translateY(0);
+      }
+
+      .story-games-title,
+      .online-games-title {
+        top: 0;
+      }
+
+      .spotify-block,
+      .online-games {
+        position: static;
+        left: auto;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .online-games {
+        grid-template-columns: 1fr;
+      }
+
+      .spotify-games-wrapper .spotify-card {
+        width: 100%;
+      }
+
+      .links,
+      .logos-row,
+      .text-row {
+        padding: 0 0.5rem;
+      }
+
+      .logos-row,
+      .text-row {
+        justify-content: center;
+      }
+
+      .link-btn {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    .genji-logo {
+      filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)) brightness(1.05) contrast(1.15);
+      mix-blend-mode: multiply;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="thunder" aria-hidden="true"></div>
+
+  <audio id="randomAudio" autoplay playsinline preload="auto" hidden></audio>
+
+  <img
+    class="avatar"
+    src="https://media.discordapp.net/attachments/1126170758423515177/1515830960258814102/IMG_7454.jpg?ex=6a306f17&is=6a2f1d97&hm=17f4efbe3ecdc2f3a1c4969998e869eb3015ba25d2cf98ef2cd56dcb0cd37b7d&=&format=webp&width=635&height=847"
+    alt="nxder avatar"
+  />
+  <p class="name">ナデル</p>
+  <p class="bio"></p>
+
+  <div class="spotify-games-wrapper">
+    <div class="story-games hidden-games">
+      <div class="story-games-title" id="storyGamesBtn">ꜰᴀᴠᴏʀɪᴛᴇ ꜱᴛᴏʀʏ ɢᴀᴍᴇꜱ</div>
+      <div class="elden-ring-card" title="Elden Ring - Favorite Game">
+        <img class="elden-ring-icon" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/73206bd9-257c-4f50-b1f3-59a306e24084/dfk48th-60dbecf0-1b74-423c-b3fc-d51f3a931653.png/v1/fit/w_512,h_512/elden_ring_icon_ico_by_hatemtiger_dfk48th-375w-2x.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NTEyIiwicGF0aCI6Ii9mLzczMjA2YmQ5LTI1N2MtNGY1MC1iMWYzLTU5YTMwNmUyNDA4NC9kZms0OHRoLTYwZGJlY2YwLTFiNzQtNDIzYy1iM2ZjLWQ1MWYzYTkzMTY1My5wbmciLCJ3aWR0aCI6Ijw9NTEyIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmltYWdlLm9wZXJhdGlvbnMiXX0.z62XzohulktNf5GhhK-i8xplW0KLvg4-IW06z8Kj6fA" alt="Elden Ring" />
+        <span class="elden-ring-name">Elden Ring</span>
+      </div>
+      <div class="story-card" title="Sekiro: Shadows Die Twice">
+        <img class="story-image" src="https://upload.wikimedia.org/wikipedia/en/6/6e/Sekiro_art.jpg" alt="Sekiro" />
+        <span class="story-name">Sekiro: Shadows Die Twice</span>
+      </div>
+      <div class="story-card" title="Resident Evil 4 (Remake)">
+        <img class="story-image" src="https://image.api.playstation.com/vulcan/ap/rnd/202302/2409/1f465484e5e930c5a7b55ee28effb150f900c86a8f1eb50d.png" alt="Resident Evil 4 (Remake)" />
+        <span class="story-name">Resident Evil 4 (Remake)</span>
+      </div>
+      <div class="story-card" title="Red Dead Redemption 2">
+        <img class="story-image" src="https://pngimg.com/uploads/red_dead_redemption/red_dead_redemption_PNG60.png" alt="Red Dead Redemption 2" />
+        <span class="story-name">Red Dead Redemption 2</span>
+      </div>
+      <div class="story-card" title="Resident Evil: Requiem">
+        <img class="story-image" src="https://upload.wikimedia.org/wikipedia/pt/thumb/1/15/Resident_Evil_Requiem_Cover_Art.jpg/250px-Resident_Evil_Requiem_Cover_Art.jpg" alt="Resident Evil: Requiem" />
+        <span class="story-name">Resident Evil: Requiem</span>
+      </div>
+      <div class="story-card" title="Detroit: Become Human">
+        <img class="story-image" src="https://i.redd.it/vmt5r2nlzid51.jpg" alt="Detroit Become Human" />
+        <span class="story-name">Detroit: Become Human</span>
+      </div>
+      <div class="story-card" title="Uncharted 4: A Thief's End">
+        <img class="story-image" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/4d04d46d-481e-452a-9bfd-75a8c1cc65a3/dfhe8il-908ca101-83b9-4d22-8e17-4ccd76c40a79.png" alt="Uncharted 4" />
+        <span class="story-name">Uncharted 4: A Thief's End</span>
+      </div>
+      <div class="story-card" title="Ghost of Tsushima">
+        <img class="story-image" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/3367fa99-0ba6-454c-b947-683f1a9f896d/ddwcxvx-c4bd8b9c-057a-458e-8e01-4e1807aafac6.png" alt="Ghost of Tsushima" />
+        <span class="story-name">Ghost of Tsushima</span>
+      </div>
+      <div class="story-card" title="Lies of P">
+        <img class="story-image" src="https://image.api.playstation.com/vulcan/ap/rnd/202305/2308/06b354c8015b3c71e54f43aa883aab4641285d4a91734681.png" alt="Lies of P" />
+        <span class="story-name">Lies of P</span>
+      </div>
+      <div class="story-card" title="Resident Evil 7: Biohazard">
+        <img class="story-image" src="https://www.freeiconspng.com/uploads/resident-evil-7-icon-1.png" alt="Resident Evil 7" />
+        <span class="story-name">Resident Evil 7: Biohazard</span>
+      </div>
+      <div class="story-card" title="Devil May Cry 5">
+        <img class="story-image" src="https://i.pinimg.com/736x/84/25/0b/84250b333f9d66307323f4b07a12e582.jpg" alt="Devil May Cry 5" />
+        <span class="story-name">Devil May Cry 5</span>
+      </div>
+      
+
+      <div class="story-card" title="Split Fiction">
+        <img class="story-image" src="https://assets.games.gg/1748480715838_split_fiction_cover_ef82f4cc4c.png" alt="Split Fiction" />
+        <span class="story-name">Split Fiction</span>
+      </div>
+      <div class="story-card" title="Call of Duty: Black Ops III">
+        <img class="story-image" src="https://www.vhv.rs/dpng/d/553-5531298_call-of-duty-black-ops-3-icon-hd.png" alt="Call of Duty: Black Ops III" />
+        <span class="story-name">Call of Duty: Black Ops III</span>
+      </div>
+      <div class="story-card" title="Marvel's Spider-Man Remastered">
+        <img class="story-image" src="https://cdn2.steamgriddb.com/thumb/a85d6bc329aeaf43fe76fbb48b8b9325.jpg" alt="Marvel's Spider-Man Remastered" />
+        <span class="story-name">Marvel's Spider-Man Remastered</span>
+      </div>
+      <div class="story-card" title="Marvel's Spider-Man: Miles Morales">
+        <img class="story-image" src="https://www.sammaggs.com/wp-content/uploads/2022/01/Miles_Morales_front_cover_US.png" alt="Marvel's Spider-Man: Miles Morales" />
+        <span class="story-name">Marvel's Spider-Man: Miles Morales</span>
+      </div>
+    </div>
+
+    <div class="spotify-spacer" aria-hidden="true"></div>
+
+    <div class="spotify-block">
+      <div class="spotify-card">
+        <iframe class="spotify-embed" src="https://open.spotify.com/embed/playlist/1aDW0mlOjMP154d1e3AlHj?utm_source=generator" title="Spotify playlist player" width="100%" height="380" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <button id="spotifyModeButton" class="resume-local-btn" type="button">Switch to Spotify mode</button>
+        <button id="resumeLocalAudio" class="resume-local-btn" type="button">Resume Future song</button>
+      </div>
+
+      <div class="logos-row">
+        <a class="link-btn" href="https://open.spotify.com/user/31besxx6oztvn4zxob2dp5aztweq" aria-label="Spotify" target="_blank" rel="noopener noreferrer">
+          <img class="link-icon" src="https://upload.wikimedia.org/wikipedia/commons/8/84/Spotify_icon.svg" alt="Spotify logo" />
+        </a>
+        <a class="link-btn" href="https://www.tiktok.com/@nx___der_" aria-label="TikTok" target="_blank" rel="noopener noreferrer">
+          <img class="link-icon" src="https://static.vecteezy.com/system/resources/previews/016/716/450/non_2x/tiktok-icon-free-png.png" alt="TikTok logo" />
+        </a>
+        <a class="link-btn" href="https://www.instagram.com/nx___der_/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+          <img class="link-icon" src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram logo" />
+        </a>
+        <a class="link-btn" href="https://steamcommunity.com/profiles/76561199199901624/" aria-label="Steam" target="_blank" rel="noopener noreferrer">
+          <img class="link-icon" src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam logo" />
+        </a>
+        <a class="link-btn" href="https://www.youtube.com/@nxder" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+          <img class="link-icon" src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube logo" />
+        </a>
+      </div>
+    </div>
+
+    <div class="online-games hidden-games">
+      <div class="online-games-title" id="revealGamesBtn">ᴡʜᴀᴛ ɪ ᴘʟᴀʏ</div>
+      <div class="game-card overwatch" title="Overwatch">
+        <img class="game-icon" src="https://upload.wikimedia.org/wikipedia/commons/5/55/Overwatch_circle_logo.svg" alt="Overwatch" />
+        <span class="game-name">Overwatch</span>
+      </div>
+      <div class="game-card dbd" title="Dead by Daylight">
+        <img class="game-icon" src="https://toppng.com/uploads/preview/dead-by-daylight-white-icon-symbol-png-11733954558znwddysic3.webp" alt="Dead by Daylight" />
+        <span class="game-name">Dead by Daylight</span>
+      </div>
+      <div class="game-card valorant" title="Valorant">
+        <img class="game-icon" src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Valorant_logo_-_pink_color_version_%28cropped%29.png" alt="Valorant" />
+        <span class="game-name">Valorant</span>
+      </div>
+      <div class="game-card rocket" title="Rocket League">
+        <svg class="game-icon" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 48 48" fill="none">
+          <path fill="#fff" d="M22.764,18.338c0,0,0.956,0.074,1.765,1.103l-0.441,0.074l-0.221-0.074	C23.867,19.441,23.206,18.632,22.764,18.338z M21.294,22.897l-0.441-1.103h-0.147l-0.735,0.882	C20.485,23.118,21.294,22.897,21.294,22.897z M28.058,16.426l-0.368,0.147l0.441,0.809l1.471,0.515	C29.014,16.647,28.058,16.426,28.058,16.426z M23.867,17.971c0.441,0.515,0.882,1.25,0.882,1.25	c0.735-0.735,2.279-1.029,4.265-0.956C26.22,17.676,23.867,17.971,23.867,17.971z M21.147,16.868c0,0,0.809,0,1.912,0.221	c-0.735-0.515-1.912-0.809-1.912-0.809V16.868z M27.911,20.912l-1.25,1.103l0.956,0.294l0.956-1.029l-0.515-0.221L27.911,20.912	L27.911,20.912z M19.603,15.103c0,0,0.515,0.294,0.588,0.294s1.103,0.368,1.544,0.515c0.368,0.147,0.588,0,0.662,0	s1.324-0.735,1.324-0.735c-1.103-0.441-2.132-0.735-2.132-0.735C21.514,14.441,19.603,15.103,19.603,15.103z M27.103,15.765	c-0.074-0.147-0.221-0.147-1.103-0.294c-0.809-0.074-1.544-0.147-1.691-0.147c-0.147,0-0.221,0.074-0.221,0.074	s-0.441,0.294-0.809,0.515c-0.368,0.221-0.441,0.294-0.515,0.441c-0.074,0.074,0.147,0.368,0.147,0.368l0.588,0.735	c0.074,0,0.294,0.147,0.294,0.147s1.176-0.074,1.912-0.147h1.912c0.074,0,0-0.294-0.147-0.662	C27.323,16.5,27.103,15.765,27.103,15.765z M20.117,16.574c0,0,0.074,0,0.221,0.074c0.147,0,0.221-0.147,0.221-0.294	c0-0.221-0.221-0.294-0.221-0.294h-0.147l-0.221,0.074l-0.074,0.515h0.074L20.117,16.574c-0.074-0.147-0.074-0.221-0.074-0.368	c0-0.074,0.147-0.221,0.221-0.221c0,0,0.147,0,0.074,0.294C20.338,16.574,20.117,16.574,20.117,16.574z M32.544,22.382l-0.588,0.809	v0.074h0.809C32.911,22.75,32.544,22.382,32.544,22.382z M17.838,18.559h-0.147l-0.368-0.074c-0.368-0.074-0.221-0.735-0.221-0.735	l-0.441,0.147c-0.147-0.294-0.809-1.103-0.809-1.103l-0.147,0.588c0.074,0.074,0.441,0.662,0.515,0.809L16,18.412	c0,0-0.074,0.147-0.074,0.221s-0.074,0.147-0.074,0.147l-0.294,0.147h-0.074l-1.029-0.809v0.588h0.074	c0.074,0.147,0.221,0.441,0.588,0.588c0.294,0.147,0.662,0.147,0.809,0.074c0.147,0.074,0.221,0.074,0.294,0.147	c0.294,0.147,0.368,0.074,0.368,0.074l0.441-0.147h0.074l0.074-0.074l0.147-0.294c0,0,0.735,0.074,1.029,0.074	c0.294-0.441,1.25-1.103,1.912-1.176c0.662,0,1.765,0.147,2.647,1.029c0.809,0.882,0.588,2.059,0.588,2.059l1.618,0.515	l-0.735-0.515c-0.588-1.471-1.985-2.794-1.985-2.794s-0.368-0.074-0.588-0.074c-0.221-0.074-0.368-0.221-0.368-0.221	s-0.074-0.074-0.221-0.294l-0.147-0.294c0,0-0.147-0.147-0.368-0.294c-0.221-0.147-1.029-0.221-1.471-0.294	c-0.441-0.074-0.441,0-0.441,0c1.25,0.294,1.618,0.368,1.691,0.441c0,0,0.074,0.147,0.147,0.221c-1.029-0.221-1.985-0.074-2.206,0	c0.147,0.221,0.147,0.515,0,0.735C18.279,18.338,17.838,18.559,17.838,18.559z M31.808,23.853l0.221,0.956	c0,0,0.221-0.221,0.441-0.515s0.294-0.588,0.294-0.588l-0.882,0.074L31.808,23.853z M14.088,17.162l-0.074,0.809h0.441l0.074-0.515	v0.294h0.074v-0.441h-0.074v-0.294l0.662,0.368l0.074,0.147l0.147,0.147h0.147l0.074-0.074v-0.074c-0.441,0-0.441-0.221-0.441-0.221	s0.074-0.515,0.147-0.662c0.074-0.147,0.368-0.074,0.368-0.074L15.632,16.5h-0.147c-0.147-0.074-0.588-0.368-0.735-0.441v-0.074	l0.074-0.074v-0.294h0.074c0-0.074,0.074-0.074,0.074-0.147c0.147,0,1.25-0.221,1.25-0.221l-1.029-0.221v-0.074	c-0.294-0.074-0.515-0.147-0.662-0.221c-0.368,0.441-0.515,1.029-0.515,1.029s-0.074,1.029-0.074,1.176	C13.867,17.088,14.088,17.162,14.088,17.162L14.088,17.162z M31.367,22.971l0.147,0.221l0.074-0.074l0.588-0.735v-0.074	C31.882,22.309,31.367,22.971,31.367,22.971z M29.603,21.647L29.161,21.5l-1.029,1.176l0.735,0.221	C29.014,22.309,29.603,21.647,29.603,21.647z M31.147,23.338c-0.368,0.735-0.294,1.25-0.294,1.25l0.368-0.809v-0.147	C31.294,23.632,31.22,23.485,31.147,23.338z M30.779,18.559c0,0-0.147,0.294-0.221,0.368c-0.074,0.074-0.588,0.147-0.882,0.221	c-0.294,0.147-0.809,0.368-0.956,0.515c-0.074,0.074-0.074,0.294-0.074,0.368c0,0,0.147,0.074,0.221,0.074l-0.662,0.588l0.147,0.147	l1.618,0.515c0.368-0.294,0.882-0.368,0.882-0.368c-0.294-0.147-1.544-0.662-1.912-0.809c0,0-0.221-0.074-0.221-0.147v-0.221	c0,0,0.956-0.735,2.426-0.735l0.221-0.441L30.779,18.559z M31.735,25.029l-0.294-0.882h-0.074l-0.441,0.809L31,25.029	C31.367,25.176,31.735,25.029,31.735,25.029z M20.632,16.647l0.221,0.074c0,0,0.147,0,0.147-0.147v-0.294l-0.221-0.147l-0.294-0.074	c0.074,0.074,0.074,0.147,0.074,0.147h0.074c0-0.074,0.074-0.074,0.074,0c0,0,0.147,0.074,0.074,0.294	C20.853,16.574,20.706,16.647,20.632,16.647z M19.97,20.691c-0.515,0.956-0.147,1.618-0.147,1.618l0.662-0.956v-0.147L19.97,20.691z M15.191,15.029l0.882,0.221c0.074,0,0.588-0.074,0.588-0.074l-1.397-0.368L15.191,15.029z M15.706,14.809	c1.176,0.147,1.397,0.368,1.397,0.368s0.441-0.074,0.662-0.074c-0.368-0.294-1.985-0.809-1.985-0.809S15.706,14.515,15.706,14.809z M17.47,17.088c-0.221,0.147-0.441,0.588-0.368,0.956c0.074,0.368,0.147,0.368,0.368,0.368c-0.368-0.147-0.294-0.735,0-1.103	c0.221-0.294,0.441-0.074,0.441-0.074S17.691,16.941,17.47,17.088z M12.25,27.971c-0.956,0-2.059,0.368-1.397,1.397	c5.441,9.338,11.176,11.544,13.603,12.721c1.103-0.515,2.868-1.324,5-2.794c1.25-0.809,1.103-2.059,0.809-2.869	C28.72,32.603,20.264,28.265,12.25,27.971z M42.911,10.544C40.706,9,35.264,6.206,24.456,6.206c-3.75,0-6.912,0.368-9.412,0.882	c0.588,0.956,0.882,2.059,0.882,3.235c0,1.618-0.588,3.088-1.544,4.191c0.221,0.074,0.515,0.147,0.882,0.221l0.147-0.368	c0,0,0.147,0,0.221,0.074c0-0.368,0.221-0.368,0.221-0.368s0-0.074,0.074-0.074c0.368,0.074,1.397,0.588,1.838,0.809	c0.441,0.221,0.441,0.294,0.441,0.294s1.029,0,1.324-0.074c0.294,0,0.809-0.221,1.544-0.441c0.735-0.221,0.882-0.294,1.029-0.294	c0.147,0,1.471,0.074,2.647,0.221s2.279,0.588,2.5,0.735l0.368,0.074l0.074-0.221l-0.588-0.221c0,0,0.074-0.368,0.074-0.441	s0.074-0.147,0.147-0.147s0.735,0.147,0.956,0.221s0.956,0.588,1.029,0.588s0.074,0.074,0.074,0.074	c0,0.147-0.147,0.441-0.147,0.441l-0.221-0.074l0.221,0.074c0,0,0.221,0.074,0.294,0.147c0.074,0.074,0.294,0.221,0.515,0.441	c0.221,0.147,0.147,0.368,0.147,0.368l0.515,0.515v0.221l1.25,1.25v0.074L31.367,19c0,0,0.809-0.074,1.397,0.221	c0.588,0.294,0.662,0.441,0.662,0.588c-0.147,0.074-0.368,0.147-0.368,0.147c-0.441,0.147-1.544,0.882-1.544,0.882v0.074	l0.588,0.147c0.662-0.588,1.838-0.809,2.721-0.662c3.015,0.588,5.074,2.574,5.515,4.265c0,0.074,0.074,0.221,0.074,0.294	C43.426,17.897,43.132,12.824,42.911,10.544L42.911,10.544z M32.323,21.279c0.074,0.074,0.147,0.074,0.221,0.147	c0.441,0.294,0.662,0.441,0.735,1.103c0.074,0.515-0.074,1.25-0.441,1.912c2.059,1.397,4.926,0.294,6.029,1.397	C38.647,23.044,34.529,20.25,32.323,21.279z M15.411,17.676l-0.147,0.074v0.588l0.147-0.074V17.676z M36.661,26.794	c-1.544,0-3.088-0.515-4.191-1.838v0.074c-0.662,0.882-1.397,0.882-1.691,0.882c-0.294,0-1.25-0.441-1.618-0.882	c-0.368-0.441-0.368-1.25-0.368-1.25l-1.471-0.515l-1.838-1.029l-0.294-0.074c-0.588,0.294-1.324,0.074-1.985-0.441	c-0.074,0.294-0.441,1.029-0.882,1.397S21,24,20.338,24c-0.662,0-2.132-0.735-2.574-1.765c-0.441-1.029,0-2.132,0-2.132	l-0.735-0.147l-0.294-0.368c0,0-0.882,0.735-1.838,0.441s-1.765-1.103-1.985-1.838c-0.147-0.735,0.074-1.397,0.147-1.471	c-0.147-0.515-0.147-0.809-0.147-0.809h-0.074v-0.221c-0.956,0.662-2.059,0.956-3.235,0.956c-1.324,0-2.574-0.441-3.603-1.103	c0.147,1.618,0.588,3.529,1.176,5.662c0.809,2.941,3.456,3.897,7.426,4.559c8.75,1.397,17.132,8.088,16.544,12.206	c2.206-1.838,4.559-4.559,6.912-8.603C39.014,27.824,38.132,26.794,36.661,26.794z M13.279,16.647l-0.074,0.809h0.515v-0.074h-0.074	v-0.074h-0.074l0.074-0.147l0.074-0.368l-0.074-0.074v-0.147L13.72,16.5l0.074-0.882l-0.368-0.221	c0.147-0.588,0.515-1.103,0.515-1.103H13.72c-0.368,0.441-0.515,1.029-0.515,1.029s-0.074,0.956-0.074,1.103	C13.132,16.647,13.279,16.647,13.279,16.647z M21.367,21.574l0.368,1.176c0.735-0.515,0.882-1.324,0.882-1.324L21.441,21.5	L21.367,21.574z M22.029,19.735l-0.588,1.029l0.074,0.074l1.176,0.074C22.691,20.103,22.029,19.735,22.029,19.735z M14.676,17.456	l-0.074,0.441h0.074V17.456z M20.264,20.25l0.588,0.441L21,20.618l0.662-1.029C20.853,19.515,20.264,20.25,20.264,20.25z M14.823,17.529l-0.074-0.074v0.515h0.074V17.529z M15.044,17.676l-0.074,0.515h0.074V17.676z M15.191,17.75l-0.074,0.515h0.074	V17.75z M14.897,17.603l-0.074,0.515h0.074V17.603z"></path>
+          <path fill="#eceff1" d="M44.676,10.397l-0.074-0.809l-0.735-0.515c-3.088-2.132-8.971-4.632-19.485-4.632	c-3.971,0-7.574,0.368-10.735,1.103C12.544,4.588,11.073,4,9.529,4c-3.456,0-6.324,2.794-6.324,6.324	c0,1.103,0.294,2.132,0.809,3.088c0.147,5.441,1.838,11.103,5.147,16.838c5.441,9.191,11.25,11.912,14.044,13.162	c0.221,0.074,0.368,0.147,0.515,0.221L24.456,44l0.735-0.368c0.147-0.074,0.368-0.147,0.515-0.221	c2.868-1.25,8.603-3.971,13.897-13.162C45.411,20.176,44.897,12.824,44.676,10.397L44.676,10.397z"></path>
+          <polygon fill="#1e88e5" points="27.911,20.912 27.911,20.912 26.661,22.015 27.617,22.309 28.573,21.279 28.058,21.059"></polygon>
+          <path fill="#1e88e5" d="M29.603,21.647L29.161,21.5l-1.029,1.176l0.735,0.221C29.014,22.309,29.603,21.647,29.603,21.647z"></path>
+          <path fill="#1e88e5" d="M23.867,17.971c0.441,0.515,0.882,1.25,0.882,1.25c0.735-0.735,2.279-1.029,4.265-0.956 C26.22,17.676,23.867,17.971,23.867,17.971z"></path>
+          <path fill="#1e88e5" d="M30.779,18.559c0,0-0.147,0.294-0.221,0.368c-0.074,0.074-0.588,0.147-0.882,0.221 c-0.294,0.147-0.809,0.368-0.956,0.515c-0.074,0.074-0.074,0.294-0.074,0.368c0,0,0.147,0.074,0.221,0.074l-0.662,0.588l0.147,0.147	l1.618,0.515c0.368-0.294,0.882-0.368,0.882-0.368c-0.294-0.147-1.544-0.662-1.912-0.809c0,0-0.221-0.074-0.221-0.147v-0.221	c0,0,0.956-0.735,2.426-0.735l0.221-0.441L30.779,18.559z"></path>
+          <path fill="#1e88e5" d="M21.147,16.868c0,0,0.809,0,1.912,0.221c-0.735-0.515-1.912-0.809-1.912-0.809V16.868z"></path>
+          <path fill="#1e88e5" d="M23.867,19.441l0.221,0.074l0.441-0.074c-0.809-1.029-1.765-1.103-1.765-1.103 C23.206,18.632,23.867,19.441,23.867,19.441z"></path>
+          <path fill="#1e88e5" d="M27.103,15.765c-0.074-0.147-0.221-0.147-1.103-0.294c-0.809-0.074-1.544-0.147-1.691-0.147 c-0.147,0-0.221,0.074-0.221,0.074s-0.441,0.294-0.809,0.515c-0.368,0.221-0.441,0.294-0.515,0.441 c-0.074,0.074,0.147,0.368,0.147,0.368l0.588,0.735c0.074,0,0.294,0.147,0.294,0.147s1.176-0.073,1.912-0.147h1.912 c0.074,0,0-0.294-0.147-0.662C27.323,16.5,27.103,15.765,27.103,15.765z"></path>
+          <path fill="#1e88e5" d="M28.834,20.132l0.033-0.029c-0.032,0-0.079-0.016-0.121-0.032 C28.769,20.094,28.799,20.115,28.834,20.132z"></path>
+          <path fill="#1e88e5" d="M19.603,15.103c0,0,0.515,0.294,0.588,0.294s1.103,0.368,1.544,0.515c0.368,0.147,0.588,0,0.662,0 c0.074,0,1.324-0.735,1.324-0.735c-1.103-0.441-2.132-0.735-2.132-0.735C21.514,14.441,19.603,15.103,19.603,15.103z"></path>
+          <path fill="#1e88e5" d="M20.632,16.647l0.221,0.074c0,0,0.147,0,0.147-0.147v-0.294l-0.221-0.147l-0.294-0.074 c0.074,0.074,0.074,0.147,0.074,0.147h0.073c0-0.074,0.074-0.074,0.074,0c0,0,0.147,0.074,0.074,0.294 C20.853,16.574,20.706,16.647,20.632,16.647z"></path>
+          <path fill="#1e88e5" d="M27.691,16.573l0.441,0.809l1.471,0.515c-0.588-1.25-1.544-1.471-1.544-1.471L27.691,16.573z"></path>
+          <path fill="#1e88e5" d="M17.911,17.235c0,0-0.221-0.294-0.441-0.147c-0.164,0.109-0.326,0.38-0.369,0.662l-0.439,0.146 c-0.147-0.294-0.809-1.103-0.809-1.103l-0.147,0.588c0.074,0.074,0.441,0.662,0.515,0.809L16,18.412c0,0-0.074,0.147-0.074,0.221 s-0.073,0.147-0.073,0.147l-0.294,0.147h-0.074l-1.029-0.809v0.588h0.074c0.074,0.147,0.221,0.441,0.588,0.588 c0.294,0.147,0.662,0.147,0.809,0.073c0.147,0.074,0.221,0.074,0.294,0.147c0.294,0.147,0.368,0.073,0.368,0.073l0.441-0.147h0.074 l0.073-0.074l0.147-0.294c0,0,0.735,0.074,1.029,0.074c0.294-0.441,1.25-1.103,1.912-1.176c0.662,0,1.765,0.147,2.647,1.029 c0.809,0.882,0.588,2.059,0.588,2.059l1.618,0.515l-0.735-0.515c-0.588-1.471-1.985-2.794-1.985-2.794s-0.368-0.074-0.588-0.074 c-0.221-0.074-0.368-0.221-0.368-0.221s-0.074-0.074-0.221-0.294l-0.147-0.294c0,0-0.147-0.147-0.368-0.294 c-0.221-0.147-1.029-0.221-1.471-0.294c-0.441-0.073-0.441,0-0.441,0c1.25,0.294,1.618,0.368,1.691,0.441 c0,0,0.074,0.147,0.147,0.221c-1.029-0.221-1.985-0.074-2.206,0c0.147,0.221,0.147,0.515,0,0.735 c-0.147,0.147-0.588,0.368-0.588,0.368h-0.147l-0.368-0.073c-0.332-0.066-0.245-0.607-0.225-0.713 c-0.012,0.091-0.013,0.184,0.004,0.272c0.073,0.368,0.147,0.368,0.368,0.368c-0.368-0.147-0.294-0.735,0-1.103 C17.691,17.015,17.911,17.235,17.911,17.235z"></path>
+          <polygon fill="#1e88e5" points="15.264,18.338 15.411,18.265 15.411,17.676 15.264,17.75"></polygon>
+          <path fill="#1e88e5" d="M14.529,14.735c-0.368,0.441-0.515,1.029-0.515,1.029s-0.074,1.029-0.074,1.176 c-0.074,0.147,0.147,0.221,0.147,0.221h0l-0.074,0.809h0.441l0.074-0.515v0.294h0.074v-0.441h-0.074v-0.294l0.662,0.368 l0.074,0.147l0.147,0.147h0.147l0.073-0.074v-0.073c-0.441,0-0.441-0.221-0.441-0.221s0.074-0.515,0.147-0.662 c0.073-0.147,0.368-0.074,0.368-0.074L15.632,16.5h-0.147c-0.147-0.074-0.588-0.368-0.735-0.441v-0.074l0.074-0.074v-0.294h0.073 c0-0.073,0.074-0.073,0.074-0.147c0.147,0,1.25-0.221,1.25-0.221l-0.045-0.01c0.171-0.019,0.486-0.064,0.486-0.064l-1.397-0.368 l-0.074,0.221v-0.074C14.897,14.882,14.676,14.809,14.529,14.735z"></path>
+          <path fill="#1e88e5" d="M32.544,22.382l-0.588,0.809v0.074h0.809C32.911,22.75,32.544,22.382,32.544,22.382z"></path>
+          <path fill="#1e88e5" d="M31.735,25.029l-0.294-0.882h-0.074l-0.441,0.809L31,25.029 C31.367,25.176,31.735,25.029,31.735,25.029z"></path>
+          <path fill="#1e88e5" d="M28.353,20.838l1.618,0.515c0.368-0.294,0.882-0.368,0.882-0.368 c-0.294-0.147-1.544-0.662-1.912-0.809c0,0-0.053-0.018-0.106-0.044l-0.629,0.559L28.353,20.838z"></path>
+          <path fill="#1e88e5" d="M31.147,23.338c-0.368,0.735-0.294,1.25-0.294,1.25l0.368-0.809v-0.147 C31.294,23.632,31.22,23.485,31.147,23.338z"></path>
+          <path fill="#1e88e5" d="M31.808,23.853l0.221,0.956c0,0,0.221-0.221,0.441-0.515c0.221-0.294,0.294-0.588,0.294-0.588 l-0.882,0.074L31.808,23.853z"></path>
+          <path fill="#1e88e5" d="M31.367,22.971l0.147,0.221l0.074-0.074l0.588-0.735v-0.073 C31.882,22.309,31.367,22.971,31.367,22.971z"></path>
+          <path fill="#1e88e5" d="M20.338,16.059c0,0.221,0.003,0.001,0.003,0.001c-0.026-0.067-0.077-0.075-0.077-0.075 c-0.041,0-0.099,0.045-0.147,0.098l0.073-0.025H20.338z"></path>
+          <path fill="#1e88e5" d="M15.706,14.809c1.176,0.147,1.397,0.368,1.397,0.368s0.441-0.074,0.662-0.074 c-0.368-0.294-1.985-0.809-1.985-0.809S15.706,14.515,15.706,14.809z"></path>
+          <path fill="#1e88e5" d="M20.117,16.083l-0.147,0.049l-0.074,0.515h0.074l0.147-0.074c-0.073-0.147-0.073-0.221-0.073-0.368 C20.044,16.173,20.079,16.126,20.117,16.083z"></path>
+          <path fill="#1e88e5" d="M13.132,16.426c0,0.221,0.147,0.221,0.147,0.221l-0.074,0.809h0.515v-0.074h-0.074v-0.073h-0.073 l0.073-0.147l0.074-0.368l-0.074-0.074v-0.147L13.72,16.5l0.074-0.882l-0.333-0.2c-0.092,0.07-0.182,0.143-0.278,0.208 C13.161,15.919,13.132,16.334,13.132,16.426z"></path>
+          <polygon fill="#1e88e5" points="15.117,18.265 15.191,18.265 15.191,17.75"></polygon>
+          <polygon fill="#1e88e5" points="14.97,18.191 15.044,18.191 15.044,17.676"></polygon>
+          <path fill="#1e88e5" d="M42.911,10.544L42.911,10.544C40.706,9,35.264,6.206,24.456,6.206c-3.719,0-6.858,0.362-9.348,0.87 C15.671,8.029,16,9.136,16,10.323c0,1.61-0.599,3.077-1.581,4.202c0.217,0.07,0.495,0.14,0.846,0.21l0.147-0.368 c0,0,0.147,0,0.221,0.074c0-0.368,0.221-0.368,0.221-0.368s0-0.073,0.074-0.073c0.368,0.073,1.397,0.588,1.838,0.809 c0.441,0.221,0.441,0.294,0.441,0.294s1.029,0,1.324-0.073c0.294,0,0.809-0.221,1.544-0.441c0.735-0.221,0.882-0.294,1.029-0.294 c0.147,0,1.471,0.073,2.647,0.221c1.176,0.147,2.279,0.588,2.5,0.735l0.368,0.073l0.074-0.221l-0.588-0.221 c0,0,0.074-0.368,0.074-0.441s0.074-0.147,0.147-0.147c0.074,0,0.735,0.147,0.956,0.221c0.221,0.073,0.956,0.588,1.029,0.588 c0.073,0,0.073,0.074,0.073,0.074c0,0.147-0.147,0.441-0.147,0.441s0.221,0.074,0.294,0.147c0.073,0.073,0.294,0.221,0.515,0.441 c0.221,0.147,0.147,0.368,0.147,0.368l0.515,0.515v0.221l1.25,1.25v0.074L31.367,19c0,0,0.809-0.074,1.397,0.221 c0.588,0.294,0.662,0.441,0.662,0.588c-0.147,0.074-0.368,0.147-0.368,0.147c-0.441,0.147-1.544,0.882-1.544,0.882v0.074 l0.588,0.147c0.662-0.588,1.838-0.809,2.721-0.662c2.865,0.559,4.85,2.378,5.42,4.009C43.013,17.657,43.126,12.758,42.911,10.544z"></path>
+          <path fill="#1e88e5" d="M36.661,26.794c-1.544,0-3.088-0.515-4.191-1.838v0.074c-0.662,0.882-1.397,0.882-1.691,0.882 s-1.25-0.441-1.618-0.882c-0.368-0.441-0.368-1.25-0.368-1.25l-1.471-0.515l-1.838-1.029l-0.294-0.074 c-0.588,0.294-1.324,0.074-1.985-0.441c-0.074,0.294-0.441,1.029-0.882,1.397C21.882,23.485,21,24,20.338,24 c-0.662,0-2.132-0.735-2.574-1.765s0-2.132,0-2.132l-0.735-0.147l-0.294-0.368c0,0-0.882,0.735-1.838,0.441 c-0.956-0.294-1.765-1.103-1.985-1.838c-0.147-0.735,0.074-1.397,0.147-1.471c-0.147-0.515-0.147-0.809-0.147-0.809h-0.073v-0.076 c-0.95,0.559-2.053,0.885-3.235,0.885c-1.333,0-2.569-0.408-3.594-1.105c0.153,1.603,0.587,3.488,1.167,5.59 c0.809,2.941,3.456,3.897,7.427,4.559c8.75,1.397,17.132,8.088,16.544,12.206c2.206-1.838,4.559-4.559,6.912-8.603 C39.014,27.823,38.132,26.794,36.661,26.794z"></path>
+          <path fill="#1e88e5" d="M40,25c0-0.074,0.338-0.265,0.338-0.338c-0.022-0.084-0.065-0.17-0.095-0.255 C40.161,24.605,40.086,24.799,40,25z"></path>
+          <path fill="#1e88e5" d="M32.323,21.279c0.073,0.073,0.147,0.073,0.221,0.147c0.441,0.294,0.662,0.441,0.735,1.103 c0.073,0.515-0.074,1.25-0.441,1.912c2.059,1.397,4.926,0.294,6.029,1.397C38.647,23.044,34.529,20.25,32.323,21.279z"></path>
+          <path fill="#1e88e5" d="M12.25,27.971c-0.956,0-2.059,0.368-1.397,1.397c5.441,9.338,11.176,11.544,13.603,12.721 c1.103-0.515,2.868-1.323,5-2.794c1.25-0.809,1.103-2.059,0.809-2.868C28.72,32.603,20.264,28.265,12.25,27.971z"></path>
+          <polygon fill="#1e88e5" points="14.897,18.118 14.897,17.603 14.823,18.118"></polygon>
+          <path fill="#1e88e5" d="M20.264,20.25l0.588,0.441L21,20.618l0.662-1.029C20.853,19.515,20.264,20.25,20.264,20.25z"></path>
+          <path fill="#1e88e5" d="M21.294,22.897l-0.441-1.103h-0.147l-0.735,0.882C20.485,23.118,21.294,22.897,21.294,22.897z"></path>
+          <path fill="#1e88e5" d="M20.341,16.06c0.017,0.043,0.025,0.104-0.003,0.219c0,0.294-0.221,0.294-0.221,0.294 s0.074,0,0.221,0.074c0.147,0,0.221-0.147,0.221-0.294C20.558,16.138,20.352,16.064,20.341,16.06z"></path>
+          <path fill="#1e88e5" d="M19.97,20.691c-0.515,0.956-0.147,1.618-0.147,1.618l0.662-0.956v-0.147L19.97,20.691z"></path>
+          <polygon fill="#1e88e5" points="14.603,17.897 14.676,17.897 14.676,17.456"></polygon>
+          <polygon fill="#1e88e5" points="14.75,17.971 14.823,17.971 14.823,17.529 14.75,17.456"></polygon>
+          <path fill="#1e88e5" d="M22.617,21.426L21.441,21.5l-0.073,0.073l0.368,1.177C22.47,22.235,22.617,21.426,22.617,21.426z"></path>
+          <path fill="#1e88e5" d="M22.029,19.735l-0.588,1.029l0.074,0.073l1.176,0.074C22.691,20.103,22.029,19.735,22.029,19.735z"></path>
+          <path fill="#1565c0" d="M42.911,10.544c0.221,2.721,0.588,9.412-4.853,18.824	c-5.368,9.338-11.176,11.544-13.603,12.721v-1.397c4.485-2.426,8.382-6.324,11.471-12.5c3.603-7.132,4.044-12.941,3.75-15.882	L42.911,10.544z"></path>
+          <path fill="#42a5f5" d="M42.911,10.544C40.706,9,35.264,6.206,24.456,6.206	c-3.75,0-6.912,0.368-9.412,0.882c0.515,0.809,0.809,1.765,0.882,2.794c2.794-0.515,5.809-0.809,9.044-0.735	c6.912,0.074,12.5,1.618,14.779,3.162L42.911,10.544"></path>
+          <circle cx="9.603" cy="10.324" r="4.559" fill="#90a4ae"></circle>
+        </svg>
+        <span class="game-name">Rocket League</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="links">
+    <div class="text-row">
+      <a class="link-btn text-btn" href="#" aria-label="Valorant">
+        <div class="game-info">
+          <img class="link-icon" src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Valorant_logo_-_pink_color_version_%28cropped%29.png" alt="Valorant logo" />
+          <div class="rank-info">
+            <span id="valorant-target" class="link-text">espada#yaren</span>
+            <img class="rank-logo" src="https://d2j6dbq0eux0bg.cloudfront.net/images/224443/3168968422.jpg" alt="Diamond 3" title="Diamond 3" />
+          </div>
+        </div>
+      </a>
+      <a class="link-btn text-btn" href="#" aria-label="Dead By Daylight">
+        <img class="link-icon" src="https://toppng.com/uploads/preview/dead-by-daylight-white-icon-symbol-png-11733954558znwddysic3.webp" alt="Dead By Daylight logo" />
+        <span id="dbd-target" class="link-text">GOATJO ヤギ#d940</span>
+      </a>
+      <a class="link-btn text-btn" href="#" aria-label="Overwatch">
+        <div class="game-info">
+          <img class="link-icon" src="https://upload.wikimedia.org/wikipedia/commons/5/55/Overwatch_circle_logo.svg" alt="Overwatch logo" />
+          <div class="rank-info">
+            <span id="overwatch-target" class="link-text">Kirito#224949</span>
+            <img class="rank-logo" src="https://www.pngall.com/wp-content/uploads/15/Overwatch-2-Logo-PNG-HD-Image.png" alt="Master 2" title="Master 2" />
+          </div>
+        </div>
+      </a>
+      <a class="link-btn text-btn" href="#" aria-label="Rocket League">
+        <div class="game-info">
+          <img class="link-icon" src="https://img.icons8.com/color/1200/rocket-league.png" alt="Rocket League logo" />
+          <div class="rank-info">
+            <span id="rocket-target" class="link-text">GOATJO ヤギ</span>
+            <img class="rank-logo" src="https://trackercdn.com/cdn/tracker.gg/rocket-league/ranks/s4-17.png" alt="Champion 2" title="Champion 2" />
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const snow = document.querySelector('.snow');
+    const thunder = document.querySelector('.thunder');
+    const flakes = 70;
+    const snowChars = ['•', '❄', '✦'];
+    for (let i = 0; i < flakes; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'snowflake';
+      flake.textContent = snowChars[Math.floor(Math.random() * snowChars.length)];
+      const size = Math.random() * 8 + 8;
+      const left = Math.random() * 100;
+      const delay = Math.random() * -20;
+      const duration = Math.random() * 15 + 10;
+      const drift = Math.random() * 60 - 30;
+      flake.style.fontSize = `${size}px`;
+      flake.style.left = `${left}%`;
+      flake.style.animationDuration = `${duration}s`;
+      flake.style.animationDelay = `${delay}s`;
+      flake.style.opacity = `${Math.random() * 0.5 + 0.4}`;
+      flake.style.transform = `translateX(${drift}px)`;
+      snow.appendChild(flake);
+    }
+
+    function triggerThunder() {
+      thunder.classList.add('flash');
+      setTimeout(() => thunder.classList.remove('flash'), 700);
+      scheduleThunder();
+    }
+
+    function scheduleThunder() {
+      const interval = Math.random() * 5000 + 3000;
+      setTimeout(triggerThunder, interval);
+    }
+
+    scheduleThunder();
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.body.classList.add('page-ready');
+      }, 400);
+    });
+
+    // Copy text on click for gaming IDs
+    const textBtns = document.querySelectorAll('.text-row .text-btn');
+    textBtns.forEach(btn => {
+      btn.style.cursor = 'pointer';
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const textSpan = btn.querySelector('.link-text');
+        if (textSpan) {
+          const originalText = textSpan.textContent;
+          navigator.clipboard.writeText(originalText)
+            .catch(() => {})
+            .finally(() => {
+              textSpan.textContent = 'Copied!';
+              setTimeout(() => {
+                textSpan.textContent = originalText;
+              }, 1500);
+            });
+        }
+      });
+    });
+
+    const gameCards = document.querySelectorAll('.game-card');
+    const valorantCard = document.querySelector('.game-card.valorant');
+    const overwatchCard = document.querySelector('.game-card.overwatch');
+    const dbdCard = document.querySelector('.game-card.dbd');
+    const rocketCard = document.querySelector('.game-card.rocket');
+
+    const valorantId = 'espada#yaren';
+    const overwatchId = 'Kirito#224949';
+    const dbdId = 'GOATJO ヤギ#d940';
+    const rocketId = 'GOATJO ヤギ';
+
+    const showGameId = (id) => {
+      const existing = document.querySelector('.game-id-toast');
+      if (existing) {
+        existing.remove();
+      }
+      const toast = document.createElement('div');
+      toast.className = 'game-id-toast';
+      toast.textContent = id;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.classList.add('visible'), 20);
+      setTimeout(() => {
+        toast.classList.remove('visible');
+        setTimeout(() => toast.remove(), 300);
+      }, 2200);
+    };
+
+    const valorantTarget = document.getElementById('valorant-target');
+    const overwatchTarget = document.getElementById('overwatch-target');
+    const dbdTarget = document.getElementById('dbd-target');
+    const rocketTarget = document.getElementById('rocket-target');
+
+    const scrollToTarget = (target) => {
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('highlight-target');
+        setTimeout(() => target.classList.remove('highlight-target'), 1800);
+      }
+    };
+
+    if (valorantCard) {
+      valorantCard.addEventListener('click', () => scrollToTarget(valorantTarget));
+    }
+    if (overwatchCard) {
+      overwatchCard.addEventListener('click', () => scrollToTarget(overwatchTarget));
+    }
+    if (dbdCard) {
+      dbdCard.addEventListener('click', () => scrollToTarget(dbdTarget));
+    }
+    if (rocketCard) {
+      rocketCard.addEventListener('click', () => scrollToTarget(rocketTarget));
+    }
+
+    const revealButton = document.getElementById('revealGamesBtn');
+    const onlineGames = document.querySelector('.online-games');
+    const storyGamesButton = document.getElementById('storyGamesBtn');
+    const storyGames = document.querySelector('.story-games');
+
+    if (revealButton && onlineGames) {
+      revealButton.addEventListener('click', () => {
+        onlineGames.classList.toggle('show-games');
+        revealButton.classList.toggle('active');
+        revealButton.textContent = onlineGames.classList.contains('show-games') ? '𝖍𝖎𝖉𝖊 𝖜𝖍𝖆𝖙 𝖎 𝖕𝖑𝖆𝖞' : 'ᴡʜᴀᴛ ɪ ᴘʟᴀʏ';
+      });
+    }
+
+    if (storyGamesButton && storyGames) {
+      storyGamesButton.addEventListener('click', () => {
+        storyGames.classList.toggle('show-games');
+        storyGamesButton.classList.toggle('active');
+        storyGamesButton.textContent = storyGames.classList.contains('show-games') ? '𝖍𝖎𝖉𝖊 𝖘𝖙𝖔𝖗𝖞 𝖌𝖆𝖒𝖊𝖘' : 'ꜰᴀᴠᴏʀɪᴛᴇ ꜱᴛᴏʀʏ ɢᴀᴍᴇꜱ';
+      });
+    }
+
+    // Single avatar image in use (rotation removed)
+
+    const LOCAL_TRACK = 'Future - Solo (Instrumental) (Slowed Reverb).mp3';
+    const audioElement = document.getElementById('randomAudio');
+    const resumeButton = document.getElementById('resumeLocalAudio');
+    const spotifyModeButton = document.getElementById('spotifyModeButton');
+    const DEFAULT_VOLUME = 0.005; // 0.5%
+    let spotifyMode = false;
+
+    if (audioElement) {
+      audioElement.volume = DEFAULT_VOLUME;
+      audioElement.muted = true; // allow muted autoplay
+    }
+
+    const playLocalTrack = (unmute = false) => {
+      if (!audioElement) return;
+      audioElement.src = LOCAL_TRACK;
+      audioElement.muted = !unmute;
+      audioElement.volume = DEFAULT_VOLUME;
+      audioElement.play().catch(() => {
+        console.warn('Autoplay blocked or muted; local audio is ready after user interaction.');
+      });
+    };
+
+    const pauseLocalTrack = () => {
+      if (!audioElement) return;
+      audioElement.pause();
+    };
+
+    const showResumeButton = () => {
+      if (resumeButton) {
+        resumeButton.classList.add('show');
+      }
+    };
+
+    const hideResumeButton = () => {
+      if (resumeButton) {
+        resumeButton.classList.remove('show');
+      }
+    };
+
+    const enableAudioOnFirstInteraction = (event) => {
+      if (!audioElement || spotifyClicked) return;
+      if (event && event.target.closest && event.target.closest('.spotify-embed')) {
+        return;
+      }
+      audioElement.muted = false;
+      audioElement.volume = DEFAULT_VOLUME;
+      if (audioElement.paused) {
+        audioElement.play().catch(() => {
+          console.warn('Play still blocked after interaction.');
+        });
+      }
+      window.removeEventListener('click', enableAudioOnFirstInteraction);
+      window.removeEventListener('keydown', enableAudioOnFirstInteraction);
+      window.removeEventListener('touchstart', enableAudioOnFirstInteraction);
+    };
+
+    if (spotifyModeButton) {
+      spotifyModeButton.addEventListener('click', () => {
+        spotifyMode = true;
+        pauseLocalTrack();
+        showResumeButton();
+      });
+    }
+
+    if (resumeButton) {
+      resumeButton.addEventListener('click', () => {
+        spotifyMode = false;
+        hideResumeButton();
+        if (audioElement) {
+          audioElement.muted = false;
+        }
+        playLocalTrack(true);
+      });
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.body.classList.add('page-ready');
+      }, 400);
+      // attempt muted autoplay (allowed by most browsers)
+      playLocalTrack();
+
+      // if autoplay is blocked/unmuted, unmute on first user interaction
+      window.addEventListener('click', enableAudioOnFirstInteraction, { once: true });
+      window.addEventListener('keydown', enableAudioOnFirstInteraction, { once: true });
+      window.addEventListener('touchstart', enableAudioOnFirstInteraction, { once: true });
+    });
+  </script>
+
+</body>
+</html>
